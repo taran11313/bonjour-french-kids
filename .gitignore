@@ -1,0 +1,4 @@
+# Bonjour French Kids — .gitignore
+.DS_Store
+Thumbs.db
+*.log

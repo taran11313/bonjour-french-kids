@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🦊 Bonjour! Learn French</title>
+  <meta name="description" content="A fun French flashcard learning app for kindergarten kids with pictures, audio pronunciation, and interactive games." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Floating confetti container -->
+  <div id="confetti-container" aria-hidden="true"></div>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-mascot" aria-hidden="true">🦊</div>
+    <div class="header-text">
+      <h1>Bonjour!</h1>
+      <p class="subtitle">Learn French the fun way</p>
+    </div>
+    <div class="header-score" id="header-score">
+      <span class="score-label">Score</span>
+      <span class="score-value" id="score-display">0</span>
+    </div>
+  </header>
+
+  <!-- CATEGORY NAV -->
+  <nav class="category-nav" role="navigation" aria-label="Word categories">
+    <button class="cat-btn active" data-category="animals" id="cat-animals">
+      <span class="cat-icon">🐾</span>
+      <span class="cat-name">Animals</span>
+      <span class="cat-stars" id="stars-animals"></span>
+    </button>
+    <button class="cat-btn" data-category="colors" id="cat-colors">
+      <span class="cat-icon">🎨</span>
+      <span class="cat-name">Colors</span>
+      <span class="cat-stars" id="stars-colors"></span>
+    </button>
+    <button class="cat-btn" data-category="numbers" id="cat-numbers">
+      <span class="cat-icon">🔢</span>
+      <span class="cat-name">Numbers</span>
+      <span class="cat-stars" id="stars-numbers"></span>
+    </button>
+    <button class="cat-btn" data-category="food" id="cat-food">
+      <span class="cat-icon">🍎</span>
+      <span class="cat-name">Food</span>
+      <span class="cat-stars" id="stars-food"></span>
+    </button>
+    <button class="cat-btn" data-category="body" id="cat-body">
+      <span class="cat-icon">🧍</span>
+      <span class="cat-name">Body</span>
+      <span class="cat-stars" id="stars-body"></span>
+    </button>
+  </nav>
+
+  <!-- MODE SWITCHER -->
+  <div class="mode-switcher" role="tablist" aria-label="Learning modes">
+    <button class="mode-btn active" id="mode-learn" data-mode="learn" role="tab" aria-selected="true">
+      📖 Learn
+    </button>
+    <button class="mode-btn" id="mode-quiz" data-mode="quiz" role="tab" aria-selected="false">
+      🎮 Quiz
+    </button>
+    <button class="mode-btn" id="mode-match" data-mode="match" role="tab" aria-selected="false">
+      🧩 Match
+    </button>
+  </div>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="main-content" id="main-content">
+
+    <!-- ===== LEARN MODE ===== -->
+    <section class="learn-section" id="learn-section" aria-label="Flashcard learning mode">
+      <div class="card-counter" id="card-counter">Card 1 of 8</div>
+
+      <div class="card-scene" id="card-scene">
+        <div class="card" id="flashcard" role="button" tabindex="0" aria-label="Flashcard, click to flip">
+          <!-- FRONT -->
+          <div class="card-face card-front" id="card-front">
+            <div class="card-emoji" id="card-emoji" aria-hidden="true">🐱</div>
+            <div class="card-french" id="card-french">chat</div>
+            <div class="card-phonetic" id="card-phonetic">/sha/</div>
+            <button class="speak-btn" id="speak-btn" aria-label="Hear pronunciation" title="Click to hear French pronunciation">
+              🔊
+            </button>
+            <div class="flip-hint">👆 Tap to flip!</div>
+          </div>
+          <!-- BACK -->
+          <div class="card-face card-back" id="card-back">
+            <div class="card-emoji-back" id="card-emoji-back" aria-hidden="true">🐱</div>
+            <div class="card-english-label">In English this is:</div>
+            <div class="card-english" id="card-english">cat</div>
+            <div class="card-sentence" id="card-sentence">"Un chat is a cat!"</div>
+            <button class="speak-btn speak-btn-back" id="speak-btn-back" aria-label="Hear pronunciation again">
+              🔊 Hear it again
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation arrows -->
+      <div class="card-nav" aria-label="Card navigation">
+        <button class="nav-arrow" id="prev-btn" aria-label="Previous card">‹</button>
+        <div class="card-dots" id="card-dots" aria-hidden="true"></div>
+        <button class="nav-arrow" id="next-btn" aria-label="Next card">›</button>
+      </div>
+    </section>
+
+    <!-- ===== QUIZ MODE ===== -->
+    <section class="quiz-section hidden" id="quiz-section" aria-label="Quiz mode">
+      <div class="quiz-progress" id="quiz-progress">
+        <div class="quiz-bar-bg">
+          <div class="quiz-bar-fill" id="quiz-bar-fill"></div>
+        </div>
+        <span class="quiz-count" id="quiz-count">1 / 8</span>
+      </div>
+
+      <div class="quiz-card" id="quiz-card">
+        <div class="quiz-emoji" id="quiz-emoji" aria-hidden="true">❓</div>
+        <div class="quiz-question" id="quiz-question">What is this in French?</div>
+        <button class="speak-btn quiz-speak" id="quiz-speak-btn" aria-label="Hear the word">🔊</button>
+      </div>
+
+      <div class="quiz-choices" id="quiz-choices" role="group" aria-label="Answer choices">
+        <!-- 4 buttons injected by JS -->
+      </div>
+
+      <div class="quiz-feedback hidden" id="quiz-feedback" aria-live="polite"></div>
+      <div class="quiz-result hidden" id="quiz-result">
+        <div class="result-emoji" id="result-emoji">🏆</div>
+        <div class="result-text" id="result-text">Amazing!</div>
+        <div class="result-score" id="result-score">8/8</div>
+        <button class="play-again-btn" id="play-again-btn">Play Again 🔄</button>
+      </div>
+    </section>
+
+    <!-- ===== MATCH MODE ===== -->
+    <section class="match-section hidden" id="match-section" aria-label="Match the pairs mode">
+      <div class="match-header">
+        <p class="match-instruction">Match each picture to its French word! 🎯</p>
+        <div class="match-score-display">
+          Matches: <span id="match-count">0</span> / <span id="match-total">6</span>
+        </div>
+      </div>
+      <div class="match-grid" id="match-grid" role="group" aria-label="Matching pairs grid">
+        <!-- Injected by JS -->
+      </div>
+      <div class="match-complete hidden" id="match-complete">
+        <div class="match-trophy">🏆</div>
+        <div class="match-win-text">You matched them all!</div>
+        <button class="play-again-btn" id="match-again-btn">Play Again 🔄</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PROGRESS FOOTER -->
+  <footer class="progress-footer" aria-label="Overall progress">
+    <div class="progress-label">Your Stars:</div>
+    <div class="progress-stars" id="progress-stars">
+      <!-- Filled by JS -->
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
